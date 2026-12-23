@@ -205,9 +205,9 @@ export const projects: Project[] = [
     ],
     contribution:
       'I built the frontend, the API, the matching and scoring logic, and the scheduled monitoring.',
-    stage: 'Live behind sign-in. It uses public information only. The source code is private.',
+    stage: 'In use behind sign-in. It uses public information only. The platform and its source code are private.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'Firebase', 'Gemini'],
-    links: [{ label: 'Open the platform', href: 'https://osint-app-soko.vercel.app' }],
+    links: [],
   },
   {
     slug: 'knutsford-smart-attendance',
