@@ -2,6 +2,9 @@ import { Pause, Play } from 'lucide-react';
 import { useState } from 'react';
 import { projects } from '../data/projects';
 
+/** Only projects with a logo of their own, so there is always one on screen. */
+const marked = projects.filter((project) => project.logo);
+
 /** The hero's orbit, reduced to a separator. */
 function Orbit() {
   return (
@@ -15,9 +18,9 @@ function Orbit() {
 function Run() {
   return (
     <ul className="flex shrink-0 items-center">
-      {projects.map((project, index) => (
+      {marked.map((project, index) => (
         <li key={project.slug} className="flex shrink-0 items-center gap-[0.45em] pr-[0.9em]">
-          {project.logo && <img src={project.logo} alt="" width={44} height={44} className="size-[1.05em] rounded-[22%] object-contain" />}
+          <img src={project.logo} alt="" width={44} height={44} decoding="sync" className="size-[1.05em] rounded-[22%] object-contain" />
           <span className={`whitespace-nowrap ${index % 2 ? 'italic' : ''}`}>{project.name}</span>
           <span className="pl-[0.45em]"><Orbit /></span>
         </li>
@@ -32,7 +35,7 @@ export function Marquee() {
   return (
     <div className="on-dark relative border-t border-white/15 bg-ink text-white">
       <div className="marquee overflow-hidden py-7 lg:py-8" aria-hidden>
-        <div className="marquee-track display flex w-max text-[clamp(1.7rem,2.9vw,2.6rem)] leading-[1.3]" style={paused ? { animationPlayState: 'paused' } : undefined}>
+        <div className="marquee-track display flex w-max text-[clamp(1.15rem,2.9vw,2.6rem)] leading-[1.3]" style={paused ? { animationPlayState: 'paused' } : undefined}>
           <Run />
           <Run />
         </div>

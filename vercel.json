@@ -5,6 +5,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/work/cybermonitor-gh", "destination": "/work/osint", "permanent": true }],
   "headers": [
     {
       "source": "/assets/(.*)",

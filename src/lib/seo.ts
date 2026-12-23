@@ -21,7 +21,7 @@ const person = {
   familyName: 'Anaab',
   alternateName: ['Anaab Kingsley', 'Anaab Technologies'],
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/og.jpg`,
+  image: `${SITE_URL}/portrait-1200.webp`,
   jobTitle: 'Software Engineer and Web Developer',
   description: about[0],
   email: `mailto:${profile.email}`,
@@ -42,11 +42,23 @@ const website = {
   publisher: { '@id': personId },
 };
 
+/** Search results cut titles near 65 characters and descriptions near 160. */
+const projectTitle = ({ name, kind }: Project) => {
+  const full = `${name}: ${kind} | ${profile.name}`;
+  return full.length <= 65 ? full : `${name} | ${profile.name}`;
+};
+
+const projectDescription = ({ metaDescription, summary }: Project) => {
+  const text = metaDescription ?? summary;
+  const signed = `${text} Built by ${profile.name}.`;
+  return signed.length <= 160 ? signed : text;
+};
+
 const projectMeta = (project: Project): PageMeta => {
   const path = `/work/${project.slug}`;
   return {
-    title: `${project.name}: ${project.kind} | ${profile.name}`,
-    description: project.summary,
+    title: projectTitle(project),
+    description: projectDescription(project),
     path,
     image: project.image ? `/work/${project.image}-1600.webp` : '/og.jpg',
     jsonLd: [
@@ -55,6 +67,7 @@ const projectMeta = (project: Project): PageMeta => {
         name: project.name,
         description: project.summary,
         url: `${SITE_URL}${path}`,
+        ...(project.image && { image: `${SITE_URL}/work/${project.image}-1600.webp` }),
         creator: { '@id': personId, '@type': 'Person', name: profile.name },
         keywords: project.stack.join(', '),
       },

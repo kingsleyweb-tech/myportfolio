@@ -16,6 +16,8 @@ export interface Project {
   image?: string;
   imageAlt?: string;
   summary: string;
+  /** Shorter wording for search results, when the summary runs past 160 characters. */
+  metaDescription?: string;
   problem: string;
   features: string[];
   contribution: string;
@@ -41,6 +43,8 @@ export const projects: Project[] = [
     imageAlt: 'Simplex Stream full studio with scenes, layers, the canvas and an audio mixer',
     summary:
       'A live production studio that runs in the browser. Bring in cameras, screens and media, arrange them into scenes, switch between them live, record, and share the stream with a link.',
+    metaDescription:
+      'A live production studio in the browser: arrange cameras, screens and media into scenes, switch live, record and share a link.',
     problem:
       'Going live usually means installing heavy desktop software and learning it under pressure. Simplex Stream opens in a simple control room, with a full studio one click away for anyone who wants more.',
     features: [
@@ -208,15 +212,15 @@ export const projects: Project[] = [
     links: [{ label: 'Visit Document Vault', href: 'https://documents-vault.vercel.app' }, repo('document-vault')],
   },
   {
-    slug: 'cybermonitor-gh',
-    name: 'CyberMonitor GH',
-    kind: 'Open-source intelligence research',
+    slug: 'osint',
+    name: 'OSINT',
+    kind: 'Open-source intelligence platform',
     tier: 'standard',
-    logo: '/logos/cybermonitor.svg',
-    image: 'cybermonitor',
-    imageAlt: 'Sign-in page of the CyberMonitor GH research platform',
+    logo: '/logos/osint.svg',
+    image: 'osint',
+    imageAlt: 'Sign-in page of the OSINT platform',
     summary:
-      'A research platform for organising public information about people and organisations into cases, with every finding tied to its source.',
+      'An open-source intelligence platform for organising public information about people and organisations into cases, with every finding tied to its source.',
     problem:
       'Public information is easy to find and easy to misread. This platform keeps evidence, confidence and human judgement separate, so a matching name is never treated as proof.',
     features: [
@@ -237,6 +241,7 @@ export const projects: Project[] = [
     name: 'Knutsford Smart Attendance System',
     kind: 'University attendance',
     tier: 'standard',
+    logo: '/logos/attendance.webp',
     image: 'attendance',
     imageAlt: 'Knutsford Smart Attendance System home page',
     summary:
@@ -275,6 +280,7 @@ export const projects: Project[] = [
   {
     slug: 'cyber-news-monitor',
     name: 'Cyber News Monitor',
+    logo: '/logos/cyber-news.webp',
     kind: 'Security news dashboard',
     tier: 'compact',
     image: 'cyber-news',

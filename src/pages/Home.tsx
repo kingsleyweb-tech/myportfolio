@@ -12,9 +12,9 @@ export function Home() {
     <>
       <Hero />
       <Marquee />
+      <About />
       <Work />
       <Explorations />
-      <About />
       <Skills />
       <Process />
       <Contact />

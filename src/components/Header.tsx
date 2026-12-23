@@ -4,9 +4,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { Wordmark } from './Monogram';
 
 const nav = [
-  ['Work', '/#work'],
   ['About', '/#about'],
   ['Experience', '/#experience'],
+  ['Education', '/#education'],
+  ['Work', '/#work'],
   ['Skills', '/#skills'],
   ['Process', '/#process'],
   ['Contact', '/#contact'],

@@ -81,7 +81,7 @@
 /* Project names. The track holds two identical runs, so half its width is one loop. */
 .marquee { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 calc(100% - 7.5rem), transparent calc(100% - 3.5rem)); }
 .marquee { contain: content; }
-.marquee-track { animation: marquee 75s linear infinite; will-change: transform; }
+.marquee-track { animation: marquee 60s linear infinite; will-change: transform; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
