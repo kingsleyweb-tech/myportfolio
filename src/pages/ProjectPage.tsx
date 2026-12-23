@@ -14,7 +14,7 @@ export function ProjectPage() {
   return (
     <>
       <article className="wrap pb-24 pt-32 lg:pt-40">
-        <Link to="/#work" className="inline-flex items-center gap-2 font-medium text-teal"><ArrowLeft size={17} aria-hidden />All projects</Link>
+        <Link to="/work" className="inline-flex items-center gap-2 font-medium text-teal"><ArrowLeft size={17} aria-hidden />All projects</Link>
         <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <ProjectLogo project={project} size={76} />

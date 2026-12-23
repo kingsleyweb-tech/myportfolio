@@ -115,14 +115,21 @@ function CompactList() {
   );
 }
 
+function ViewAll() {
+  return (
+    <Link to="/work" className="group/all inline-flex items-center gap-2.5 rounded-full bg-deep px-7 py-3.5 font-semibold text-white transition-colors hover:bg-ink">
+      View all projects
+      <ArrowRight size={18} aria-hidden className="transition-transform group-hover/all:translate-x-1" />
+    </Link>
+  );
+}
+
 export function Work() {
   return (
     <section id="work" className="wrap pb-28 pt-20 lg:pt-28" aria-labelledby="work-title">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <h2 id="work-title" className="display text-[clamp(2.8rem,6vw,5.25rem)]">Things I’ve <em>built</em></h2>
-        <a href={`${profile.github}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3 font-semibold text-white transition-colors hover:bg-ink">
-          All public code <ArrowUpRight size={18} aria-hidden />
-        </a>
+        <ViewAll />
       </div>
       {byTier('feature').map((project) => <Reveal key={project.slug}><FeatureRow project={project} /></Reveal>)}
       <div className="grid gap-x-12 gap-y-16 border-t border-line py-16 md:grid-cols-2 lg:gap-x-16">
@@ -132,6 +139,12 @@ export function Work() {
         <h3 className="sr-only">More projects</h3>
         <CompactList />
       </Reveal>
+      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <ViewAll />
+        <a href={`${profile.github}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium">
+          <span className="link-line">Public code on GitHub</span><ArrowUpRight size={17} aria-hidden />
+        </a>
+      </div>
     </section>
   );
 }

@@ -62,7 +62,8 @@ const projectMeta = (project: Project): PageMeta => {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: profile.name, item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: project.name, item: `${SITE_URL}${path}` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/work` },
+          { '@type': 'ListItem', position: 3, name: project.name, item: `${SITE_URL}${path}` },
         ],
       },
     ],
@@ -79,6 +80,26 @@ export function metaFor(pathname: string): PageMeta {
       path: '/',
       image: '/og.jpg',
       jsonLd: [person, website, { '@type': 'ProfilePage', url: `${SITE_URL}/`, mainEntity: { '@id': personId }, isPartOf: { '@id': siteId } }],
+    };
+  }
+  if (path === '/work') {
+    return {
+      title: `All projects | ${profile.name}`,
+      description: `All ${projects.length} projects by Kingsley Anaab: web apps, desktop software, AI tools, real-time systems and experiments, each with its story and stack.`,
+      path,
+      image: '/og.jpg',
+      jsonLd: [
+        {
+          '@type': 'CollectionPage',
+          name: `Projects by ${profile.name}`,
+          url: `${SITE_URL}/work`,
+          author: { '@id': personId, '@type': 'Person', name: profile.name },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: projects.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: `${SITE_URL}/work/${item.slug}` })),
+          },
+        },
+      ],
     };
   }
   const project = path.startsWith('/work/') ? findProject(path.slice('/work/'.length)) : undefined;
@@ -126,5 +147,5 @@ export function renderHead(pathname: string): string {
   return tags.join('\n    ');
 }
 
-export const routes = ['/', ...projects.map((project) => `/work/${project.slug}`)];
+export const routes = ['/', '/work', ...projects.map((project) => `/work/${project.slug}`)];
 export { SITE_URL };
