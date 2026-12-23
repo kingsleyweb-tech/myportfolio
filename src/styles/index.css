@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bodoni-moda/standard.css';
+@import '@fontsource-variable/bodoni-moda/standard-italic.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+@theme {
+  --font-display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-paper: #f4f5f3;
+  --color-ink: #0d1012;
+  --color-coal: #171c1f;
+  --color-slate: #525c62;
+  --color-mist: #a9b3b7;
+  --color-line: #d3d8d7;
+  --color-deep: #123a5c;
+  --color-teal: #0e666f;
+  --color-tide: #86c5ca;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-deep); color: white; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 4px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-tide); }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 430;
+  /* A lower optical size keeps the thin strokes visible at large sizes. */
+  font-variation-settings: 'opsz' 24;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+/* Underline that draws itself in on hover. */
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
+
+.reveal-hidden { opacity: 0; transform: translateY(22px); }
+.reveal-shown { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Hero */
+.hero-name { font-size: clamp(4.1rem, 12.6vw, 12.5rem); line-height: 0.88; letter-spacing: -0.035em; font-variation-settings: 'opsz' 34; }
+.hero-disc { background: radial-gradient(circle at 42% 34%, #e9eeef 0%, #cfd8da 46%, #8d9ca1 100%); }
+.hero-portrait { mask-image: linear-gradient(#000 74%, transparent 99%); }
+.orbit { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s 0.35s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise { from { transform: translateY(26px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
