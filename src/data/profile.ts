@@ -38,6 +38,7 @@ export const experience: Role[] = [
       'Joined the team after completing my internship here.',
       'Design and build web applications, from interface through to backend services.',
       'Built Simplex Stream, a browser-based live production studio with a Rust backend.',
+      'Built the official website for Sigtrack, the company’s team awareness platform.',
     ],
     tools: ['React', 'TypeScript', 'Rust', 'Node.js', 'PostgreSQL'],
   },

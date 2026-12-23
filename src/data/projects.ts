@@ -86,6 +86,29 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'sigtrack-website',
+    name: 'Sigtrack Website',
+    kind: 'Company product website',
+    tier: 'feature',
+    logo: '/logos/sigtrack.webp',
+    image: 'sigtrack',
+    imageAlt: 'Sigtrack website listing seven products beside a laptop showing a map',
+    summary:
+      'The official website for Sigtrack, Soko Aerial’s team awareness platform. It explains seven connected products to the people who might use them in the field.',
+    problem:
+      'Sigtrack joins radios, drones, phones, watches and command posts, which is hard to picture from a list of features. The website shows how the parts fit together and lets visitors watch a report being made.',
+    features: [
+      'A page for each product, across web, mobile, desktop, watch, radios and drones',
+      'Animated walkthroughs that show how the system works, built without video',
+      'An interactive map of how field teams connect to command',
+      'A gallery, contact pages and legal pages',
+    ],
+    contribution: 'I designed and built the website for Soko Aerial, where I work. The Sigtrack platform itself is the company’s product.',
+    stage: 'Live at sigtrackapp.com. The source code belongs to the company and is private.',
+    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Framer Motion', 'Cloudinary'],
+    links: [{ label: 'Visit Sigtrack', href: 'https://sigtrackapp.com/' }],
+  },
+  {
     slug: 'vendora',
     name: 'Vendora',
     kind: 'Marketplace',

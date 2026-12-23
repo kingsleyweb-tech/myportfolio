@@ -9,8 +9,8 @@ const orbitFront = 'M 620.8 320 A 310 116 -14 0 1 19.2 470';
 function Satellite({ front }: { front?: boolean }) {
   return (
     <circle r="5" fill="#fff" opacity="0" className="motion-reduce:hidden">
-      <animateMotion dur="9s" begin="2s" repeatCount="4" path={`${orbit} A 310 116 -14 0 1 19.2 470`} />
-      <animate attributeName="opacity" dur="9s" begin="2s" repeatCount="4" calcMode="discrete" values={front ? '0;1' : '1;0'} keyTimes="0;0.5" />
+      <animateMotion dur="9s" begin="5s" repeatCount="2" path={`${orbit} A 310 116 -14 0 1 19.2 470`} />
+      <animate attributeName="opacity" dur="9s" begin="5s" repeatCount="2" calcMode="discrete" values={front ? '0;1' : '1;0'} keyTimes="0;0.5" />
     </circle>
   );
 }
