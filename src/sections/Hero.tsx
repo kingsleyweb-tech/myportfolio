@@ -7,9 +7,9 @@ const orbitFront = 'M 620.8 320 A 310 116 -14 0 1 19.2 470';
 export function Hero() {
   return (
     <section className="on-dark relative overflow-hidden bg-ink text-white" aria-labelledby="name">
-      <div className="wrap relative grid min-h-[100svh] content-end pb-12 pt-28 lg:content-center lg:pb-16 lg:pt-24">
+      <div className="wrap relative grid min-h-[calc(100svh-6.5rem)] content-end pb-12 pt-28 lg:content-center lg:pb-16 lg:pt-24">
         {/* Portrait: a disc behind, the photo, and an orbit that passes behind and in front. */}
-        <div className="relative mx-auto aspect-[640/760] w-[min(82vw,22rem)] md:w-[32rem] lg:absolute lg:bottom-0 lg:right-[clamp(1rem,3vw,4rem)] lg:w-[min(41vw,37rem,calc((100svh-6rem)*0.84))]">
+        <div className="relative mx-auto aspect-[640/760] w-[min(82vw,22rem)] md:w-[32rem] lg:absolute lg:bottom-0 lg:right-[clamp(1rem,3vw,4rem)] lg:w-[min(41vw,37rem,calc((100svh-12rem)*0.84))]">
           <div className="hero-disc absolute left-1/2 top-[7.5%] aspect-square w-[84%] -translate-x-1/2 rounded-full" />
           <svg viewBox="0 0 640 760" className="absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
             <path d={orbit} pathLength={1} className="orbit" stroke="#86c5ca" strokeWidth="1.5" />
