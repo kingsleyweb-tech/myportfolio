@@ -16,38 +16,10 @@ function Name({ project, className }: { project: Project; className: string }) {
 
 function More({ project }: { project: Project }) {
   return (
-    <Link to={`/work/${project.slug}`} className="group/more mt-7 inline-flex items-center gap-2 font-medium text-teal">
+    <Link to={`/work/${project.slug}`} className="group/more inline-flex items-center gap-2 font-medium text-teal">
       How {project.name} works
       <ArrowRight size={17} aria-hidden className="transition-transform group-hover/more:translate-x-1" />
     </Link>
-  );
-}
-
-/** Full-width screenshot with the details set in two columns beneath it. */
-function WideFeature({ project, eager }: { project: Project; eager?: boolean }) {
-  return (
-    <article className="group">
-      <Link to={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true"><Shot project={project} sizes="(min-width: 1344px) 1240px, 92vw" eager={eager} /></Link>
-      <div className="mt-8 grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <div className="flex items-center gap-5">
-            <ProjectLogo project={project} size={64} />
-            <div>
-              <Name project={project} className="text-[clamp(2.2rem,4.4vw,3.75rem)]" />
-              <p className="mt-1 text-slate">{project.kind}</p>
-            </div>
-          </div>
-          <p className="mt-6 max-w-[56ch] text-[1.15rem] leading-relaxed">{project.summary}</p>
-          <ProjectLinks project={project} className="mt-7" />
-        </div>
-        <div className="lg:col-span-5 lg:col-start-8">
-          <FeatureList project={project} count={4} />
-          <p className="mt-6 text-slate"><span className="font-medium text-ink">My part: </span>{project.contribution}</p>
-          <p className="mt-3 text-slate"><span className="font-medium text-ink">Built with: </span>{project.stack.join(', ')}</p>
-          <More project={project} />
-        </div>
-      </div>
-    </article>
   );
 }
 
@@ -59,23 +31,26 @@ function FeatureList({ project, count }: { project: Project; count: number }) {
   );
 }
 
-/** Screenshot and text side by side. */
-function RowFeature({ project, flip }: { project: Project; flip?: boolean }) {
+/** Small screenshot on the left, details on the right, with a rule between rows. */
+function FeatureRow({ project }: { project: Project }) {
   return (
-    <article className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <Link to={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true" className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        <Shot project={project} sizes="(min-width: 1024px) 56vw, 92vw" />
-      </Link>
-      <div className="lg:col-span-5">
-        <ProjectLogo project={project} size={56} />
-        <Name project={project} className="mt-5 text-[clamp(2.1rem,3.6vw,3.1rem)]" />
-        <p className="mt-1 text-slate">{project.kind}</p>
-        <p className="mt-5 text-[1.1rem] leading-relaxed">{project.summary}</p>
-        <div className="mt-6"><FeatureList project={project} count={3} /></div>
+    <article className="group grid gap-x-12 gap-y-7 border-t border-line py-12 md:grid-cols-12 lg:gap-x-16 lg:py-16">
+      <div className="md:col-span-5">
+        <Link to={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true" className="block"><Shot project={project} sizes="(min-width: 1344px) 480px, (min-width: 768px) 38vw, 92vw" /></Link>
+      </div>
+      <div className="md:col-span-7">
+        <div className="flex items-center gap-4">
+          <ProjectLogo project={project} size={52} />
+          <div>
+            <Name project={project} className="text-[clamp(2rem,3.4vw,2.9rem)]" />
+            <p className="mt-1 text-slate">{project.kind}</p>
+          </div>
+        </div>
+        <p className="mt-5 max-w-[60ch] text-[1.1rem] leading-relaxed">{project.summary}</p>
+        <div className="mt-5"><FeatureList project={project} count={3} /></div>
         <p className="mt-5 text-slate"><span className="font-medium text-ink">My part: </span>{project.contribution}</p>
-        <p className="mt-3 text-slate"><span className="font-medium text-ink">Built with: </span>{project.stack.join(', ')}</p>
-        <ProjectLinks project={project} className="mt-6" />
-        <More project={project} />
+        <p className="mt-2 text-slate"><span className="font-medium text-ink">Built with: </span>{project.stack.join(', ')}</p>
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-7 gap-y-3"><ProjectLinks project={project} /><More project={project} /></div>
       </div>
     </article>
   );
@@ -84,16 +59,15 @@ function RowFeature({ project, flip }: { project: Project; flip?: boolean }) {
 function Standard({ project }: { project: Project }) {
   return (
     <article className="group">
-      <Link to={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true"><Shot project={project} sizes="(min-width: 768px) 45vw, 92vw" /></Link>
-      <div className="mt-6 flex items-center gap-4">
+      <Link to={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true" className="block max-w-[23rem]"><Shot project={project} sizes="(min-width: 440px) 368px, 92vw" /></Link>
+      <div className="mt-5 flex items-center gap-4">
         <ProjectLogo project={project} size={44} />
-        <Name project={project} className="text-[clamp(1.7rem,2.5vw,2.2rem)]" />
+        <Name project={project} className="text-[clamp(1.6rem,2.3vw,2rem)]" />
       </div>
       <p className="mt-4 max-w-[54ch]">{project.summary}</p>
       <p className="mt-3 max-w-[54ch] text-slate">{project.contribution}</p>
       <p className="mt-3 text-slate"><span className="font-medium text-ink">Built with: </span>{project.stack.join(', ')}</p>
-      <ProjectLinks project={project} className="mt-5" />
-      <More project={project} />
+      <div className="mt-5 flex flex-wrap items-baseline gap-x-7 gap-y-3"><ProjectLinks project={project} /><More project={project} /></div>
     </article>
   );
 }
@@ -118,7 +92,6 @@ function CompactRow({ project }: { project: Project }) {
 }
 
 export function Work() {
-  const [simplex, huddle, vendora, alertBridge] = byTier('feature');
   return (
     <section id="work" className="wrap pb-28 pt-20 lg:pt-28" aria-labelledby="work-title">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
@@ -127,19 +100,14 @@ export function Work() {
           All public code <ArrowUpRight size={18} aria-hidden />
         </a>
       </div>
-      <div className="space-y-24 lg:space-y-32">
-        <WideFeature project={simplex} />
-        <Reveal><RowFeature project={huddle} /></Reveal>
-        <Reveal><RowFeature project={vendora} flip /></Reveal>
-        <Reveal><WideFeature project={alertBridge} /></Reveal>
-        <div className="grid gap-x-12 gap-y-20 border-t border-line pt-20 md:grid-cols-2 lg:gap-x-16">
-          {byTier('standard').map((project) => <Reveal key={project.slug}><Standard project={project} /></Reveal>)}
-        </div>
-        <Reveal>
-          <h3 className="sr-only">More projects</h3>
-          <ul>{byTier('compact').map((project) => <CompactRow key={project.slug} project={project} />)}</ul>
-        </Reveal>
+      {byTier('feature').map((project) => <Reveal key={project.slug}><FeatureRow project={project} /></Reveal>)}
+      <div className="grid gap-x-12 gap-y-16 border-t border-line py-16 md:grid-cols-2 lg:gap-x-16">
+        {byTier('standard').map((project) => <Reveal key={project.slug}><Standard project={project} /></Reveal>)}
       </div>
+      <Reveal>
+        <h3 className="sr-only">More projects</h3>
+        <ul>{byTier('compact').map((project) => <CompactRow key={project.slug} project={project} />)}</ul>
+      </Reveal>
     </section>
   );
 }
