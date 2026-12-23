@@ -1,5 +1,6 @@
+import { Philosophy } from '../components/Philosophy';
 import { Reveal } from '../components/Reveal';
-import { about, education, experience, profile } from '../data/profile';
+import { about, education, experience } from '../data/profile';
 
 export function About() {
   const [lead, ...rest] = about;
@@ -12,14 +13,11 @@ export function About() {
           <div className="mt-8 grid gap-8 text-slate md:grid-cols-2">{rest.map((text) => <p key={text.slice(0, 20)}>{text}</p>)}</div>
         </Reveal>
       </div>
-      <Reveal>
         <blockquote className="my-24 border-y border-line py-16 text-center lg:my-32 lg:py-24">
-          <p className="display text-[clamp(2.3rem,6vw,5.25rem)] leading-[1.1] text-deep">
-            {profile.philosophy.map((line, index) => <span key={line} className={`block ${index === 1 ? 'italic' : ''}`}>{line}</span>)}
-          </p>
+          <Philosophy />
           <footer className="mt-8 text-slate">How I approach every project</footer>
         </blockquote>
-      </Reveal>
+
 
       <div id="experience" className="grid gap-10 lg:grid-cols-12">
         <h2 className="display text-[clamp(2.6rem,5vw,4.25rem)] lg:col-span-4">Experience</h2>

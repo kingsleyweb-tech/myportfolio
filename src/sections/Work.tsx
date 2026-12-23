@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ProjectLinks, ProjectLogo } from '../components/ProjectParts';
 import { Reveal } from '../components/Reveal';
@@ -75,7 +76,7 @@ function Standard({ project }: { project: Project }) {
 function CompactRow({ project }: { project: Project }) {
   const live = project.links[0];
   return (
-    <li className="group relative border-t border-line last:border-b">
+    <li data-slug={project.slug} className="group relative border-t border-line last:border-b">
       <div className="grid gap-x-8 gap-y-2 py-6 transition-[padding] duration-300 md:grid-cols-12 md:items-baseline lg:group-hover:pl-4">
         <h3 className="display text-[1.65rem] md:col-span-4">
           <Link to={`/work/${project.slug}`} className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{project.name}</Link>
@@ -88,6 +89,29 @@ function CompactRow({ project }: { project: Project }) {
         )}
       </div>
     </li>
+  );
+}
+
+/** Compact rows. With a mouse, the hovered project's screenshot follows the pointer. */
+function CompactList() {
+  const items = byTier('compact');
+  const [hovered, setHovered] = useState<Project | null>(null);
+  const preview = useRef<HTMLDivElement>(null);
+  return (
+    <div
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'mouse') return;
+        const slug = (event.target as Element).closest('[data-slug]')?.getAttribute('data-slug');
+        setHovered(items.find((item) => item.slug === slug && item.image) ?? null);
+        if (preview.current) preview.current.style.translate = `${event.clientX + 28}px ${event.clientY - 110}px`;
+      }}
+      onPointerLeave={() => setHovered(null)}
+    >
+      <ul>{items.map((project) => <CompactRow key={project.slug} project={project} />)}</ul>
+      <div ref={preview} aria-hidden className={`pointer-events-none fixed left-0 top-0 z-40 hidden w-[19rem] transition-[opacity,scale] duration-300 lg:block ${hovered ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>
+        {hovered && <Shot project={hovered} sizes="304px" eager />}
+      </div>
+    </div>
   );
 }
 
@@ -106,7 +130,7 @@ export function Work() {
       </div>
       <Reveal>
         <h3 className="sr-only">More projects</h3>
-        <ul>{byTier('compact').map((project) => <CompactRow key={project.slug} project={project} />)}</ul>
+        <CompactList />
       </Reveal>
     </section>
   );

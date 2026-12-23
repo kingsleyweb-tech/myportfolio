@@ -1,5 +1,6 @@
 import { Reveal } from '../components/Reveal';
-import { brief, steps } from '../data/process';
+import { BriefBuilder } from '../components/BriefBuilder';
+import { steps } from '../data/process';
 import { aiTools } from '../data/skills';
 import { ToolItem } from './Skills';
 
@@ -27,18 +28,11 @@ export function Process() {
         <div className="lg:col-span-5">
           <h3 className="display text-[clamp(2rem,3.4vw,2.9rem)]">A good prompt is a good brief</h3>
           <p className="mt-5 max-w-[48ch] text-slate">
-            I write instructions the way I’d brief another engineer. The same outline works for planning a feature, building a screen, fixing a bug, reviewing code or writing tests and documentation.
+            I write instructions the way I’d brief another engineer. The same outline works for planning a feature, building a screen, fixing a bug, reviewing code or writing tests and documentation. Pick a task to see it change.
           </p>
           <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 font-medium" aria-label="AI tools I use">{aiTools.map((tool) => <ToolItem key={tool.name} tool={tool} />)}</ul>
         </div>
-        <dl className="lg:col-span-6 lg:col-start-7">
-          {brief.map((item) => (
-            <div key={item.part} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-line py-4 first:border-t">
-              <dt className="display text-[1.5rem] italic text-deep">{item.part}</dt>
-              <dd>{item.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="lg:col-span-6 lg:col-start-7"><BriefBuilder /></div>
       </Reveal>
     </section>
   );

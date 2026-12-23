@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { Shot } from '../components/Shot';
 import { byTier, findProject } from '../data/projects';
+import { RouteDemo } from './RouteDemo';
 import { interests } from '../data/interests';
 
 export function Explorations() {
@@ -23,6 +24,8 @@ export function Explorations() {
             </Reveal>
           ))}
         </div>
+
+        <RouteDemo />
 
         <h3 className="display mt-28 text-[clamp(2rem,3.6vw,3rem)]">What I keep coming back to</h3>
         <p className="mt-4 max-w-[58ch] text-mist">I’m still learning in all of these. Each question led to something I made.</p>
